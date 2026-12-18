@@ -68,7 +68,7 @@
       {{ field('showreel_label', 'Label showreel') }}
       {{ field('showreel_title', 'Judul showreel') }}
       {{ area('showreel_text', 'Deskripsi showreel', 3) }}
-      {{ field('showreel_url', 'URL video showreel', help='YouTube/Vimeo/Drive. Kosongkan agar tombol play menuju portofolio.') }}
+      {{ field('showreel_url', 'URL video showreel', help='Isi link berakhiran .mp4 (mis. /videos/nama.mp4) agar video otomatis diputar langsung di halaman (autoplay, tanpa redirect). Link lain (YouTube/Vimeo/Drive) akan dibuka sebagai tombol biasa. Kosongkan agar tombol play menuju portofolio.') }}
       {{ field('trusted_label', 'Label di atas marquee berjalan') }}
       {{ area('marquee_text', 'Item marquee berjalan — satu layanan per baris', 6) }}
       {{ area('stats_text', 'Statistik — format: Nilai | Label (satu per baris)', 5, 'Contoh: 100+ | Project selesai') }}
@@ -91,7 +91,7 @@
       {{ field('works_eyebrow', 'Eyebrow portofolio') }}
       {{ field('works_title', 'Judul portofolio') }}
       {{ area('works_text', 'Deskripsi portofolio', 3) }}
-      {{ area('portfolio_text', 'Daftar karya', 14, 'Pisahkan karya dengan baris kosong. Baris pertama: Judul | Kategori | URL Gambar | URL Video. Baris berikutnya deskripsi. Bila daftar dikosongkan, order berstatus Selesai tampil otomatis.') }}
+      {{ area('portfolio_text', 'Daftar karya', 14, 'Pisahkan karya dengan baris kosong. Baris pertama: Judul | Kategori | URL Gambar | URL Video. Baris berikutnya deskripsi. URL Video berakhiran .mp4 (mis. /videos/nama.mp4) akan otomatis diputar langsung di kartu (autoplay, tanpa redirect ke situs lain). Bila daftar dikosongkan, order berstatus Selesai tampil otomatis.') }}
     </div></div>
   </div>
 

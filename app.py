@@ -896,6 +896,22 @@ def normalize_wa(raw: str) -> str:
     return digits
 
 
+DIRECT_VIDEO_EXTENSIONS = {"mp4", "webm", "mov", "m4v", "ogv"}
+
+
+def is_direct_video_url(value) -> bool:
+    """True bila `value` menunjuk langsung ke file video (mp4/webm/dll), bukan
+    halaman pihak ketiga (mis. Google Drive "view"). Hanya URL seperti ini yang
+    bisa di-embed sebagai <video autoplay muted loop> asli di halaman publik —
+    link viewer Google Drive/YouTube/dll tetap dibuka sebagai link biasa."""
+    url = str(value or "").strip()
+    if not url or not (url.startswith("/") or is_valid_url(url)):
+        return False
+    path = urlparse(url).path.lower()
+    ext = path.rsplit(".", 1)[-1] if "." in path else ""
+    return ext in DIRECT_VIDEO_EXTENSIONS
+
+
 def is_valid_url(value) -> bool:
     """URL opsional: kosong valid; bila diisi wajib URL HTTP(S) lengkap."""
     url = str(value or "").strip()
@@ -1384,6 +1400,7 @@ def _page_url(page: int) -> str:
 app.jinja_env.filters["rupiah"] = fmt_rupiah
 app.jinja_env.filters["tanggal"] = fmt_tanggal
 app.jinja_env.filters["wa"] = normalize_wa
+app.jinja_env.filters["is_video_url"] = is_direct_video_url
 
 
 @app.before_request

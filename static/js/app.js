@@ -125,4 +125,24 @@ document.addEventListener('DOMContentLoaded', function () {
   harga && harga.addEventListener('input', hitungSisa);
   dp && dp.addEventListener('input', hitungSisa);
   hitungSisa();
+
+  // Toggle suara untuk video showreel/portofolio yang auto-play (mulai muted
+  // supaya browser izinkan autoplay; klik ikon speaker untuk dengar suaranya).
+  document.querySelectorAll('[data-video-toggle]').forEach(function (btn) {
+    var container = btn.closest('[data-video-container]');
+    var video = container ? container.querySelector('video') : null;
+    if (!video) return;
+    function sync() {
+      var icon = btn.querySelector('i');
+      if (icon) icon.className = video.muted ? 'fa-solid fa-volume-xmark' : 'fa-solid fa-volume-high';
+      btn.setAttribute('aria-label', video.muted ? 'Aktifkan suara' : 'Matikan suara');
+    }
+    btn.addEventListener('click', function (e) {
+      e.preventDefault();
+      video.muted = !video.muted;
+      if (!video.muted) { video.play().catch(function () {}); }
+      sync();
+    });
+    sync();
+  });
 });

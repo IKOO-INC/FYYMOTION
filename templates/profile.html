@@ -85,15 +85,27 @@
     </div>
 
     <div class="public-container" data-reveal>
-      <div class="showreel-shell">
+      <div class="showreel-shell" {% if showreel_url|is_video_url %}data-video-container{% endif %}>
+        {% if showreel_url|is_video_url %}
+        <video class="showreel-img" autoplay muted loop playsinline preload="metadata" aria-label="Showreel motion graphic FYY MOTION">
+          <source src="{{ showreel_url }}" type="video/mp4">
+        </video>
+        {% else %}
         <img src="{{ profile.hero_image_url or url_for('static', filename='img/motion-showreel.jpg') }}" alt="Showreel motion graphic FYY MOTION" class="showreel-img">
+        {% endif %}
         <div class="showreel-shade"></div>
         <span class="floating-chip chip-one"><i class="fa-solid fa-bolt"></i> Startup Speed</span>
         <span class="floating-chip chip-two"><i class="fa-solid fa-wand-magic-sparkles"></i> Motion Identity</span>
         <span class="floating-chip chip-three"><i class="fa-solid fa-layer-group"></i> Scene by Scene</span>
+        {% if showreel_url|is_video_url %}
+        <button type="button" class="showreel-play" data-video-toggle aria-label="Aktifkan suara showreel">
+          <i class="fa-solid fa-volume-xmark"></i>
+        </button>
+        {% else %}
         <a class="showreel-play" href="{{ showreel_url }}" {% if showreel_url.startswith('http') %}target="_blank" rel="noopener"{% endif %} aria-label="Buka showreel">
           <i class="fa-solid fa-play"></i>
         </a>
+        {% endif %}
         <div class="showreel-caption">
           <span class="showreel-kicker">{{ profile.showreel_label }}</span>
           <h2>{{ profile.showreel_title }}</h2>
@@ -195,17 +207,26 @@
       {% if portfolio %}
       <div class="work-grid">
         {% for work in portfolio %}
+        {% set is_video = work.link_url|is_video_url %}
         <article class="work-card work-tone-{{ loop.index0 % 5 }}" data-reveal>
-          {% if work.link_url %}<a class="work-media" href="{{ work.link_url }}" target="_blank" rel="noopener" aria-label="Buka {{ work.title }}">{% else %}<div class="work-media">{% endif %}
-            {% if work.image_url %}
+          {% if is_video %}<div class="work-media" data-video-container>{% elif work.link_url %}<a class="work-media" href="{{ work.link_url }}" target="_blank" rel="noopener" aria-label="Buka {{ work.title }}">{% else %}<div class="work-media">{% endif %}
+            {% if is_video %}
+              <video autoplay muted loop playsinline preload="metadata" aria-label="{{ work.title }}">
+                <source src="{{ work.link_url }}" type="video/mp4">
+              </video>
+            {% elif work.image_url %}
               <img src="{{ work.image_url }}" alt="{{ work.title }}" loading="lazy">
             {% else %}
               <span class="work-art-icon"><i class="fa-solid fa-play"></i></span>
               <span class="work-art-word">{{ work.category }}</span>
               <span class="work-art-shape shape-a"></span><span class="work-art-shape shape-b"></span><span class="work-art-shape shape-c"></span>
             {% endif %}
+            {% if is_video %}
+            <button type="button" class="work-open" data-video-toggle aria-label="Aktifkan suara {{ work.title }}"><i class="fa-solid fa-volume-xmark"></i></button>
+            {% else %}
             <span class="work-open"><i class="fa-solid fa-arrow-up-right-from-square"></i></span>
-          {% if work.link_url %}</a>{% else %}</div>{% endif %}
+            {% endif %}
+          {% if is_video or not work.link_url %}</div>{% else %}</a>{% endif %}
           <div class="work-body">
             <span class="work-category">{{ work.category }}</span>
             <h3>{{ work.title }}</h3>
